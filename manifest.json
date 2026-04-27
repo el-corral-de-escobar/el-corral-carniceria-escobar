@@ -1,0 +1,13 @@
+{
+  "name": "Mi Carnicería",
+  "short_name": "Carnicería",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

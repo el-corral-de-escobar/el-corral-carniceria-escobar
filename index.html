@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="logo.png">
+    <meta name="theme-color" content="#b30000">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carnicería - Pedidos</title>
+
+    <style>
+        body{font-family:Arial;margin:0;background:#f5f5f5;}
+        .header img{width:100%;display:block;}
+        .contenedor{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;padding:15px;padding-bottom: 130px;}
+        .producto{background:white;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.2);padding:10px;text-align:center;}
+        .producto img{width:100%;height:140px;object-fit:cover;border-radius:8px;}
+        .precio{font-weight:bold;color:#b30000;}
+        .cantidad{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:5px;}
+        .cantidad button{padding:5px 10px;font-size:18px;}
+        .valor{min-width:50px;display:inline-block;}
+        button{margin-top:6px;padding:6px 10px;background:#b30000;color:white;border:none;border-radius:5px;cursor:pointer;}
+        .carrito{position:fixed;bottom:0;width:100%;background:#111;color:white;padding:10px;text-align:center;z-index: 100;}
+        .enviar{background:#25D366;padding:10px;border-radius:6px;margin-left:10px;}
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <img src="afiche.jpg">
+</div>
+
+<div class="contenedor">
+
+    <div class="producto">
+        <img src="imagenes/promo1.jpg">
+        <h3>Promo Milanesa de pollo x 2 Kg</h3>
+        <div class="precio">$20000</div>
+        <div class="cantidad"><button onclick="cambiar('promo1', -1)">-</button><span id="promo1" class="valor">0</span><button onclick="cambiar('promo1', 1)">+</button></div>
+        <button onclick="agregar('Promo Milanesa de pollo x 2 Kg', precios['promo1'], 'promo1')">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <img src="imagenes/promo2.jpg">
+        <h3>Pata y Muslo de Pollo x 3 Kg</h3>
+        <div class="precio">$12000</div>
+        <div class="cantidad"><button onclick="cambiar('promo2', -1)">-</button><span id="promo2" class="valor">0</span><button onclick="cambiar('promo2', 1)">+</button></div>
+        <button onclick="agregar('Pata y Muslo de Pollo x 3 Kg', precios['promo2'], 'promo2')">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <img src="imagenes/promo3.jpg">
+        <h3>Pechugas x 2 Kg</h3>
+        <div class="precio">$24000</div>
+        <div class="cantidad"><button onclick="cambiar('promo3', -1)">-</button><span id="promo3" class="valor">0</span><button onclick="cambiar('promo3', 1)">+</button></div>
+        <button onclick="agregar('Pechugas x 2 Kg', precios['promo3'], 'promo3')">Agregar</button>
+    </div>
+
+    <div class="producto"><img src="imagenes/asado.jpg"><h3>Asado</h3><div class="precio">$15900 kg</div><div class="cantidad"><button onclick="cambiar('asado',-0.5)">-</button><span id="asado" class="valor">0</span><button onclick="cambiar('asado',0.5)">+</button></div><button onclick="agregar('Asado', precios['asado'], 'asado')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/vacio.jpg"><h3>Vacío</h3><div class="precio">$18200 kg</div><div class="cantidad"><button onclick="cambiar('vacio',-0.5)">-</button><span id="vacio" class="valor">0</span><button onclick="cambiar('vacio',0.5)">+</button></div><button onclick="agregar('Vacío', precios['vacio'], 'vacio')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/matambre.jpg"><h3>Matambre</h3><div class="precio">$15500 kg</div><div class="cantidad"><button onclick="cambiar('matambre',-0.5)">-</button><span id="matambre" class="valor">0</span><button onclick="cambiar('matambre',0.5)">+</button></div><button onclick="agregar('Matambre', precios['matambre'], 'matambre')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/entrania.jpg"><h3>Entraña</h3><div class="precio">$25000 kg</div><div class="cantidad"><button onclick="cambiar('entrania',-0.5)">-</button><span id="entrania" class="valor">0</span><button onclick="cambiar('entrania',0.5)">+</button></div><button onclick="agregar('Entraña', precios['entrania'], 'entrania')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/falda.jpg"><h3>Falda</h3><div class="precio">$8900 kg</div><div class="cantidad"><button onclick="cambiar('falda',-0.5)">-</button><span id="falda" class="valor">0</span><button onclick="cambiar('falda',0.5)">+</button></div><button onclick="agregar('Falda', precios['falda'], 'falda')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/roast_beef.jpg"><h3>Roast Beef</h3><div class="precio">$13500 kg</div><div class="cantidad"><button onclick="cambiar('roast',-0.5)">-</button><span id="roast" class="valor">0</span><button onclick="cambiar('roast',0.5)">+</button></div><button onclick="agregar('Roast Beef', precios['roast'], 'roast')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/paleta.jpg"><h3>Paleta</h3><div class="precio">$14500 kg</div><div class="cantidad"><button onclick="cambiar('paleta',-0.5)">-</button><span id="paleta" class="valor">0</span><button onclick="cambiar('paleta',0.5)">+</button></div><button onclick="agregar('Paleta', precios['paleta'], 'paleta')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/marucha.jpg"><h3>Marucha</h3><div class="precio">$12500 kg</div><div class="cantidad"><button onclick="cambiar('marucha',-0.5)">-</button><span id="marucha" class="valor">0</span><button onclick="cambiar('marucha',0.5)">+</button></div><button onclick="agregar('Marucha', precios['marucha'], 'marucha')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/nalga.jpg"><h3>Nalga</h3><div class="precio">$16900 kg</div><div class="cantidad"><button onclick="cambiar('nalga',-0.5)">-</button><span id="nalga" class="valor">0</span><button onclick="cambiar('nalga',0.5)">+</button></div><button onclick="agregar('Nalga', precios['nalga'], 'nalga')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/cuadril.jpg"><h3>Cuadril</h3><div class="precio">$16500 kg</div><div class="cantidad"><button onclick="cambiar('cuadril',-0.5)">-</button><span id="cuadril" class="valor">0</span><button onclick="cambiar('cuadril',0.5)">+</button></div><button onclick="agregar('Cuadril', precios['cuadril'], 'cuadril')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/picaña.jpg"><h3>Picaña</h3><div class="precio">$18900 kg</div><div class="cantidad"><button onclick="cambiar('tapa',-0.5)">-</button><span id="tapa" class="valor">0</span><button onclick="cambiar('tapa',0.5)">+</button></div><button onclick="agregar('Picaña', precios['tapa'], 'tapa')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/colita_de_cuadril.jpg"><h3>Colita de Cuadril</h3><div class="precio">$18900 kg</div><div class="cantidad"><button onclick="cambiar('colita',-0.5)">-</button><span id="colita" class="valor">0</span><button onclick="cambiar('colita',0.5)">+</button></div><button onclick="agregar('Colita de Cuadril', precios['colita'], 'colita')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/bola_de_lomo.jpg"><h3>Bola de Lomo</h3><div class="precio">$15500 kg</div><div class="cantidad"><button onclick="cambiar('bola',-0.5)">-</button><span id="bola" class="valor">0</span><button onclick="cambiar('bola',0.5)">+</button></div><button onclick="agregar('Bola de Lomo', precios['bola'], 'bola')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/cuadrada.jpg"><h3>Cuadrada</h3><div class="precio">$15900 kg</div><div class="cantidad"><button onclick="cambiar('cuadrada',-0.5)">-</button><span id="cuadrada" class="valor">0</span><button onclick="cambiar('cuadrada',0.5)">+</button></div><button onclick="agregar('Cuadrada', precios['cuadrada'], 'cuadrada')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/peceto.jpg"><h3>Peceto</h3><div class="precio">$19000 kg</div><div class="cantidad"><button onclick="cambiar('peceto',-0.5)">-</button><span id="peceto" class="valor">0</span><button onclick="cambiar('peceto',0.5)">+</button></div><button onclick="agregar('Peceto', precios['peceto'], 'peceto')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/lomo.jpg"><h3>Lomo</h3><div class="precio">$22900 kg</div><div class="cantidad"><button onclick="cambiar('lomo',-0.5)">-</button><span id="lomo" class="valor">0</span><button onclick="cambiar('lomo',0.5)">+</button></div><button onclick="agregar('Lomo', precios['lomo'], 'lomo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/bife_angosto.jpg"><h3>Bife Angosto</h3><div class="precio">$15200 kg</div><div class="cantidad"><button onclick="cambiar('bifea',-0.5)">-</button><span id="bifea" class="valor">0</span><button onclick="cambiar('bifea',0.5)">+</button></div><button onclick="agregar('Bife Angosto', precios['bifea'], 'bifea')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/bife_ancho.jpg"><h3>Bife Ancho</h3><div class="precio">$13300 kg</div><div class="cantidad"><button onclick="cambiar('bifeb',-0.5)">-</button><span id="bifeb" class="valor">0</span><button onclick="cambiar('bifeb',0.5)">+</button></div><button onclick="agregar('Bife Ancho', precios['bifeb'], 'bifeb')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/carne_picada.jpg"><h3>Carne Picada</h3><div class="precio">$10700 kg</div><div class="cantidad"><button onclick="cambiar('picada',-0.5)">-</button><span id="picada" class="valor">0</span><button onclick="cambiar('picada',0.5)">+</button></div><button onclick="agregar('Carne Picada', precios['picada'], 'picada')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/osobuco.jpg"><h3>Osobuco</h3><div class="precio">$9000 kg</div><div class="cantidad"><button onclick="cambiar('osobuco',-0.5)">-</button><span id="osobuco" class="valor">0</span><button onclick="cambiar('osobuco',0.5)">+</button></div><button onclick="agregar('Osobuco', precios['osobuco'], 'osobuco')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/mondongo.jpg"><h3>Mondongo</h3><div class="precio">$8700 kg</div><div class="cantidad"><button onclick="cambiar('mondongo',-0.5)">-</button><span id="mondongo" class="valor">0</span><button onclick="cambiar('mondongo',0.5)">+</button></div><button onclick="agregar('Mondongo', precios['mondongo'], 'mondongo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/tapa_de_asado.jpg"><h3>Tapa de Asado</h3><div class="precio">$22000 kg</div><div class="cantidad"><button onclick="cambiar('tapa_asado',-0.5)">-</button><span id="tapa_asado" class="valor">0</span><button onclick="cambiar('tapa_asado',0.5)">+</button></div><button onclick="agregar('Tapa de Asado', precios['tapa_asado'], 'tapa_asado')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/costillar.jpg"><h3>Costillar</h3><div class="precio">$12000 kg</div><div class="cantidad"><button onclick="cambiar('costillar',-0.5)">-</button><span id="costillar" class="valor">0</span><button onclick="cambiar('costillar',0.5)">+</button></div><button onclick="agregar('Costillar', precios['costillar'], 'costillar')">Agregar</button></div>   
+    <div class="producto"><img src="imagenes/chorizo_parrillero.jpg"><h3>Chorizo Parrillero</h3><div class="precio">$9200 kg</div><div class="cantidad"><button onclick="cambiar('chorizo',-0.5)">-</button><span id="chorizo" class="valor">0</span><button onclick="cambiar('chorizo',0.5)">+</button></div><button onclick="agregar('Chorizo Parrillero', precios['chorizo'], 'chorizo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/morcilla.jpg"><h3>Morcilla</h3><div class="precio">$7500 kg</div><div class="cantidad"><button onclick="cambiar('morcilla',-0.5)">-</button><span id="morcilla" class="valor">0</span><button onclick="cambiar('morcilla',0.5)">+</button></div><button onclick="agregar('Morcilla', precios['morcilla'], 'morcilla')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/chinchulin.jpg"><h3>Chinchulín</h3><div class="precio">$6500 kg</div><div class="cantidad"><button onclick="cambiar('chinchulin',-0.5)">-</button><span id="chinchulin" class="valor">0</span><button onclick="cambiar('chinchulin',0.5)">+</button></div><button onclick="agregar('Chinchulín', precios['chinchulin'], 'chinchulin')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/molleja.jpg"><h3>Molleja</h3><div class="precio">$29000 kg</div><div class="cantidad"><button onclick="cambiar('molleja',-0.5)">-</button><span id="molleja" class="valor">0</span><button onclick="cambiar('molleja',0.5)">+</button></div><button onclick="agregar('Molleja', precios['molleja'], 'molleja')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/espinazo.jpg"><h3>Espinazo</h3><div class="precio">$6000 kg</div><div class="cantidad"><button onclick="cambiar('espinazo',-0.5)">-</button><span id="espinazo" class="valor">0</span><button onclick="cambiar('espinazo',0.5)">+</button></div><button onclick="agregar('Espinazo', precios['espinazo'], 'espinazo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/falda_sh.jpg"><h3>Falda S/H</h3><div class="precio">$15200 kg</div><div class="cantidad"><button onclick="cambiar('faldash',-0.5)">-</button><span id="faldash" class="valor">0</span><button onclick="cambiar('faldash',0.5)">+</button></div><button onclick="agregar('Falda S/H', precios['faldash'], 'faldash')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/palomita.jpg"><h3>Palomita</h3><div class="precio">$14500 kg</div><div class="cantidad"><button onclick="cambiar('palomita',-0.5)">-</button><span id="palomita" class="valor">0</span><button onclick="cambiar('palomita',0.5)">+</button></div><button onclick="agregar('Palomita', precios['palomita'], 'palomita')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/tapa_nalga.jpg"><h3>Tapa de Nalga</h3><div class="precio">$15200 kg</div><div class="cantidad"><button onclick="cambiar('tapanalga',-0.5)">-</button><span id="tapanalga" class="valor">0</span><button onclick="cambiar('tapanalga',0.5)">+</button></div><button onclick="agregar('Tapa de Nalga', precios['tapanalga'], 'tapanalga')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/tortuguita.jpg"><h3>Tortuguita</h3><div class="precio">$13900 kg</div><div class="cantidad"><button onclick="cambiar('tortuguita',-0.5)">-</button><span id="tortuguita" class="valor">0</span><button onclick="cambiar('tortuguita',0.5)">+</button></div><button onclick="agregar('Tortuguita', precios['tortuguita'], 'tortuguita')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/bife_chorizo.jpg"><h3>Bife de Chorizo</h3><div class="precio">$20000 kg</div><div class="cantidad"><button onclick="cambiar('bifechorizo',-0.5)">-</button><span id="bifechorizo" class="valor">0</span><button onclick="cambiar('bifechorizo',0.5)">+</button></div><button onclick="agregar('Bife de Chorizo', precios['bifechorizo'], 'bifechorizo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/asado_americano.jpg"><h3>Asado Americano</h3><div class="precio">$14500 kg</div><div class="cantidad"><button onclick="cambiar('americano',-0.5)">-</button><span id="americano" class="valor">0</span><button onclick="cambiar('americano',0.5)">+</button></div><button onclick="agregar('Asado Americano', precios['americano'], 'americano')">Agregar</button></div>
+
+    <div class="producto"><img src="imagenes/hamburguesa_pollo.jpg"><h3>Hamburguesas de Pollo</h3><div class="precio">$11000 kg</div><div class="cantidad"><button onclick="cambiar('hampollo',-0.5)">-</button><span id="hampollo" class="valor">0</span><button onclick="cambiar('hampollo',0.5)">+</button></div><button onclick="agregar('Hamburguesas de Pollo', precios['hampollo'], 'hampollo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/hamburguesa_carne.jpg"><h3>Hamburguesas de Carne</h3><div class="precio">$16500 kg</div><div class="cantidad"><button onclick="cambiar('hamcarne',-0.5)">-</button><span id="hamcarne" class="valor">0</span><button onclick="cambiar('hamcarne',0.5)">+</button></div><button onclick="agregar('Hamburguesas de Carne', precios['hamcarne'], 'hamcarne')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/milanesa_pollo.jpg"><h3>Milanesas de Pollo</h3><div class="precio">$11000 kg</div><div class="cantidad"><button onclick="cambiar('milapollo',-0.5)">-</button><span id="milapollo" class="valor">0</span><button onclick="cambiar('milapollo',0.5)">+</button></div><button onclick="agregar('Milanesas de Pollo', precios['milapollo'], 'milapollo')">Agregar</button></div>
+    <div class="producto"><img src="imagenes/milanesa_carne.jpg"><h3>Milanesas de Carne</h3><div class="precio">$16500 kg</div><div class="cantidad"><button onclick="cambiar('milacarne',-0.5)">-</button><span id="milacarne" class="valor">0</span><button onclick="cambiar('milacarne',0.5)">+</button></div><button onclick="agregar('Milanesas de Carne', precios['milacarne'], 'milacarne')">Agregar</button></div>
+   <div class="producto"><img src="imagenes/milanesa_cerdo.jpg"><h3>Milanesas de Cerdo</h3><div class="precio">$12500 kg</div><div class="cantidad"><button onclick="cambiar('milacerdo',-0.5)">-</button><span id="milacerdo" class="valor">0</span><button onclick="cambiar('milacerdo',0.5)">+</button></div><button onclick="agregar('Milanesas de Cerdo', precios['milacerdo'], 'milacerdo')">Agregar</button></div>
+
+</div>
+
+<div class="carrito">
+    <span id="items">0 productos</span>
+<div id="total">Total: $0</div>
+    <button class="enviar" onclick="enviar()">Finalizar Pedido</button>
+    <button onclick="vaciar()">Vaciar carrito</button>
+</div>
+
+<script>
+    window.onload = function() {
+
+document.querySelectorAll('.producto').forEach(p=>{
+    let btn=p.querySelector('button[onclick^="agregar"]');
+    if(!btn) return;
+    let m=btn.getAttribute('onclick').match(/precios\['([^']+)'\]/);
+    if(!m) return;
+    let id=m[1];
+    let precio=precios[id];
+    let div=p.querySelector('.precio');
+    if(div){
+        if(div.innerText.includes('kg'))
+            div.innerText='$'+precio+' kg';
+        else
+            div.innerText='$'+precio;
+    }
+});
+
+        if (!window.location.search.includes('v=')) {
+            let sep = window.location.href.includes('?') ? '&' : '?';
+            window.location.href = window.location.href + sep + 'v=' + new Date().getTime();
+        }
+    }
+
+    const precios = {
+    "promo1": 22000,
+    "promo2": 11000,
+    "promo3": 26000,
+    "asado": 15900,
+    "vacio": 18200,
+    "matambre": 15500,
+    "entrania": 25000,
+    "falda": 8900,
+    "roast": 13500,
+    "paleta": 14500,
+    "marucha": 12500,
+    "nalga": 16900,
+    "cuadril": 16500,
+    "tapa": 18900,
+    "colita": 18900,
+    "bola": 15500,
+    "cuadrada": 15900,
+    "peceto": 19000,
+    "lomo": 22900,
+    "bifea": 15200,
+    "bifeb": 13300,
+    "picada": 10700,
+    "osobuco": 9000,
+    "mondongo": 8700,
+    "tapa_asado": 22000,
+    "costillar": 12000,
+    "chorizo": 9200,
+    "morcilla": 7500,
+    "chinchulin": 6500,
+    "molleja": 29000,
+    "espinazo": 6000,
+    "faldash": 15200,
+    "palomita": 14500,
+    "tapanalga": 15200,
+    "tortuguita": 13900,
+    "bifechorizo": 20000,
+    "americano": 14500,
+    "hampollo": 11000,
+    "hamcarne": 16500,
+    "milapollo": 11000,
+    "milacarne": 16500,
+    "milacerdo": 9980
+};
+
+    let carrito=[]
+    let total=0
+
+    function cambiar(id,valor){
+        let actual=parseFloat(document.getElementById(id).innerText);
+        actual+=valor;
+        if(actual<0)actual=0;
+        document.getElementById(id).innerText=actual;
+    }
+
+    function agregar(nombre,precio,id){
+        let cant=parseFloat(document.getElementById(id).innerText)
+        if(!cant || cant<=0)return
+        let subtotal=cant*precio
+        let unidad = id.includes('promo') ? ' unid' : 'kg'
+        carrito.push(nombre+" "+cant+unidad)
+        total+=subtotal
+        document.getElementById("items").innerText=carrito.length+" productos"
+        document.getElementById("total").innerText="Total: $"+total
+        document.getElementById(id).innerText = "0";
+    }
+
+    function enviar(){
+        if(carrito.length === 0) {
+            alert("El carrito está vacío");
+            return;
+        }
+        let mensaje="Hola quiero pedir:%0A"
+        carrito.forEach(p=>{mensaje+="• "+p+"%0A"})
+        mensaje+="%0ATotal estimado $"+total
+        window.open("https://wa.me/5491160128544?text="+mensaje)
+    }
+
+function vaciar(){
+carrito=[]
+total=0
+document.getElementById("items").innerText="0 productos"
+document.getElementById("total").innerText="Total: $0"
+}
+
+</script>
+
+</body>
+</html>
